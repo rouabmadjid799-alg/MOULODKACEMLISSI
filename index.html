@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>ثانوية مولود قاسم نايت بلقاسم</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #e8f0ff, #f7fbf9); /* هادئ ومناسب للدراسة */
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      min-height: 100vh;
+      direction: rtl;
+      color: #222;
+    }
+
+    .card {
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      width: 360px;
+      box-shadow: 0 8px 24px rgba(20,30,50,0.08);
+      text-align: center;
+      transition: transform 0.25s;
+    }
+    .card:hover { transform: translateY(-4px); }
+
+    h2 { margin: 6px 0 18px; color: #214a8f; }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #d6dfea;
+      background: #fbfdff;
+      color: #111;
+      transition: box-shadow .18s, transform .12s, border-color .12s;
+      font-size: 15px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(33,74,143,0.08);
+      border-color: #7aa1ff;
+      background: #ffffff;
+    }
+
+    button {
+      width:100%;
+      padding:12px;
+      margin-top:10px;
+      border-radius:8px;
+      border:none;
+      background:#2e7dff;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+      transition: background .18s, transform .12s, box-shadow .12s;
+    }
+    button:hover { background:#1f63e6; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(46,125,255,0.12); }
+
+    .toggle { margin-top: 12px; font-size:14px; color:#444; }
+    .toggle span { color:#2e7dff; cursor:pointer; text-decoration: underline; }
+
+    .hidden { display:none; }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: none;
+    }
+    .msg.error {
+      background: #ffecec;
+      color: #c72b2b;
+      border: 1px solid #f4b0b0;
+      display: none;
+    }
+    .msg.success {
+      background: #eefbe9;
+      color: #1f8a32;
+      border: 1px solid #c7f0c9;
+      display: none;
+    }
+
+    /* Footer with icons (فضاء الأولياء style) */
+    .footer {
+      margin-top: 18px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+      font-size:13px;
+    }
+
+    .by {
+      color: #d42727; /* madjid red */
+      font-weight:700;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#fff;
+      padding:6px 10px;
+      border-radius:18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    .icon-btn {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#ffffff;
+      color:#333;
+      padding:8px 12px;
+      border-radius:18px;
+      text-decoration:none;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .icon-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+
+    .icon-btn svg { width:18px; height:18px; }
+
+    /* responsive */
+    @media (max-width:420px) {
+      .card { width: 92%; padding:18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="authCard">
+    <!-- المحتوى الديناميكي -->
+  </div>
+
+  <!-- Footer like "فضاء الأولياء" with Madjid and Instagram link -->
+  <div class="footer" aria-hidden="false">
+    <div class="by">BY : Madjid</div>
+
+    <a class="icon-btn" href="https://www.instagram.com/rou_ma799/" target="_blank" rel="noopener noreferrer" title="Instagram @rou_ma799">
+      <!-- Instagram SVG -->
+      <svg viewBox="0 0 24 24" fill="#E4405F" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 13 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM18.5 6a.9.9 0 1 1-.9.9.9.9 0 0 1 .9-.9z"/>
+      </svg>
+      <span>@rou_ma799</span>
+    </a>
+
+    <a class="icon-btn" href="#" onclick="alert('مساحة وليّية - قريبا')" title="فضاء الأولياء">
+      <!-- simple parent-space icon -->
+      <svg viewBox="0 0 24 24" fill="#2E7DFF" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6z"/>
+      </svg>
+      <span>فضاء الأولياء</span>
+    </a>
+  </div>
+
+  <script>
+    const storageKey = 'students_accounts_v2';
+
+    // Utilities for storage
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem(storageKey) || '[]'); }
+      catch(e) { return []; }
+    }
+    function saveUsers(users) { localStorage.setItem(storageKey, JSON.stringify(users)); }
+    function saveCurrentUser(user) { localStorage.setItem('current_user_v2', JSON.stringify(user)); }
+    function getCurrentUser() { return JSON.parse(localStorage.getItem('current_user_v2') || 'null'); }
+    function clearCurrentUser() { localStorage.removeItem('current_user_v2'); }
+
+    // Renderers
+    function renderLogin() {
+      document.getElementById('authCard').innerHTML = `
+        <h2>ثانوية مولود قاسم - تسجيل الدخول</h2>
+        <input type="text" id="loginName" placeholder="اسم المستخدم" autocomplete="username">
+        <input type="password" id="loginPass" placeholder="كلمة المرور" autocomplete="current-password">
+        <div id="msg" class="msg error" role="alert"></div>
+        <button id="loginBtn">دخول</button>
+        <div class="toggle">ما عندك حساب؟ <span onclick="renderSignup()">سجل الآن</span></div>
+      `;
+      document.getElementById('loginBtn').addEventListener('click', doLogin);
+    }
+
+    function renderSignup() {
+      document.getElementById('authCard').innerHTML = `
+        <h2>ثانوية مولود قاسم - إنشاء حساب</h2>
+        <input type="text" id="regName" placeholder="اختر اسم مستخدم">
+        <input type="password" id="regPass" placeholder="اختر كلمة مرور">
+        <div id="msg" class="msg error" role="alert"></div>
+        <button id="regBtn">تسجيل</button>
+        <div class="toggle">عندك حساب؟ <span onclick="renderLogin()">سجل دخول</span></div>
+      `;
+      document.getElementById('regBtn').addEventListener('click', doRegister);
+    }
+
+    function renderWelcome(user) {
+      document.getElementById('authCard').innerHTML = `
+        <h2>مرحباً، <strong>${escapeHtml(user.username)}</strong> 👋</h2>
+        <p style="margin:6px 0 12px;color:#444">اختر السنة والتخصص:</p>
+
+        <select id="yearSelect" aria-label="اختر السنة">
+          <option value="">اختر السنة</option>
+          <option value="1">أولى ثانوي</option>
+          <option value="2">ثانية ثانوي</option>
+          <option value="3">ثالثة ثانوي</option>
+        </select>
+
+        <select id="branchSelect" class="hidden" aria-label="اختر التخصص"></select>
+
+        <div id="msg" class="msg success" role="status"></div>
+
+        <button id="proceedBtn">متابعة</button>
+        <button id="logoutBtn" style="background:#e74c3c;margin-top:10px;">تسجيل الخروج</button>
+      `;
+
+      document.getElementById('yearSelect').addEventListener('change', handleYearChange);
+      document.getElementById('proceedBtn').addEventListener('click', handleProceed);
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        clearCurrentUser();
+        renderLogin();
+      });
+    }
+
+    // Helpers
+    function showError(msg) {
+      const el = document.getElementById('msg');
+      if (!el) return;
+      el.className = 'msg error';
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+    function showSuccess(msg) {
+      const el = document.getElementById('msg');
+      if (!el) return;
+      el.className = 'msg success';
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(()=> { if(el) el.style.display='none'; }, 4000);
+    }
+    function hideMsg() {
+      const el = document.getElementById('msg');
+      if (el) el.style.display = 'none';
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    // Auth logic
+    function doLogin() {
+      hideMsg();
+      const name = document.getElementById('loginName').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      if (!name || !pass) {
+        showError('عمر الحقول بلا ما تخلّيهم فارغين');
+        return;
+      }
+
+      const users = getUsers();
+      const foundUser = users.find(u => u.username === name);
+      if (!foundUser) {
+        // مستخدم غير مسجل
+        showError('ماكش مسجل — روح سجل يا منقول');
+        return;
+      }
+      if (foundUser.password !== pass) {
+        // اسم أو كلمة مرور خطأ (هنا نعرض الرسالة المطلوبة)
+        showError('اسم راك غالط فيه ولا موتباس');
+        return;
+      }
+
+      // نجاح
+      saveCurrentUser(foundUser);
+      renderWelcome(foundUser);
+      // رسالة نجاح تظهر داخل واجهة الترحيب
+      setTimeout(()=> {
+        const msgEl = document.getElementById('msg');
+        if(msgEl){ msgEl.className='msg success'; msgEl.textContent='تم تسجيل الدخول بنجاح'; msgEl.style.display='block';
+          setTimeout(()=> msgEl.style.display='none', 2500);
+        }
+      }, 300);
+    }
+
+    function doRegister() {
+      hideMsg();
+      const name = document.getElementById('regName').value.trim();
+      const pass = document.getElementById('regPass').value;
+      if (!name || !pass) {
+        showError('يرجى إدخال اسم وكلمة مرور');
+        return;
+      }
+      const users = getUsers();
+      if (users.find(u => u.username === name)) {
+        showError('هذا الاسم مستعمل مسبقاً');
+        return;
+      }
+      const newUser = { username: name, password: pass };
+      users.push(newUser);
+      saveUsers(users);
+      saveCurrentUser(newUser);
+      renderWelcome(newUser);
+      setTimeout(()=> {
+        const msgEl = document.getElementById('msg');
+        if(msgEl){ msgEl.className='msg success'; msgEl.textContent='تم إنشاء الحساب وتسجيل الدخول تلقائياً'; msgEl.style.display='block';
+          setTimeout(()=> msgEl.style.display='none', 3000);
+        }
+      }, 200);
+    }
+
+    // Year/branch handling: note second & third share same branches per طلبك
+    function handleYearChange() {
+      const year = document.getElementById('yearSelect').value;
+      const branchSelect = document.getElementById('branchSelect');
+      branchSelect.innerHTML = '';
+      if (year === '1') {
+        branchSelect.innerHTML = `<option value="عام">عام</option>`;
+        branchSelect.classList.remove('hidden');
+      } else if (year === '2' || year === '3') {
+        // بحسب طلبك: نفس التخصصات للسنة الثانية والثالثة
+        branchSelect.innerHTML += `<option value="">اختر التخصص</option>`;
+        branchSelect.innerHTML += `<option value="أدبي">أدبي</option>`;
+        branchSelect.innerHTML += `<option value="علوم تجريبية">علوم تجريبية</option>`;
+        branchSelect.innerHTML += `<option value="رياضيات">رياضيات</option>`;
+        branchSelect.innerHTML += `<option value="تقني رياضي">تقني رياضي</option>`;
+        branchSelect.innerHTML += `<option value="تسيير واقتصاد">تسيير واقتصاد</option>`;
+        branchSelect.classList.remove('hidden');
+      } else {
+        branchSelect.classList.add('hidden');
+      }
+    }
+
+    function handleProceed() {
+      hideMsg();
+      const year = document.getElementById('yearSelect').value;
+      const branch = document.getElementById('branchSelect').value;
+      if (!year) { showError('يرجى اختيار السنة'); return; }
+      if (!branch) { showError('يرجى اختيار التخصص'); return; }
+      showSuccess(`✅ تم اختيار: السنة ${year} - التخصص ${branch}`);
+      // هنا تقدر تحول لصفحة أخرى أو تحفظ الاختيار للمستخدم لو حبيت
+    }
+
+    // init
+    window.addEventListener('load', () => {
+      const cur = getCurrentUser();
+      if (cur) renderWelcome(cur);
+      else renderLogin();
+    });
+  </script>
+</body>
+</html>
+
+
+
